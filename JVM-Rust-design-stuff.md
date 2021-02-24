@@ -33,6 +33,7 @@ After debating whether spinning up the Tokio runtime to perform blocking calls, 
   * One queue in the JVM side. Anything Rust needs to send back is put in that queue.
 
 How to deal with the asynchrony on the JVM side is left to see, however, it should always be possible to have an additional callback to "wake up" whatever future/event there is to indicate that a new message is ready to be picked up.
-- note. There are some protocols that would deal with serializaton and RPC - for example protobuf, canpnp
+- note. There are some protocols that would deal with serializaton and RPC - for example grpc/protobuf, canpnp.
+grpc in kotlin is quite nice (https://www.grpc.io/docs/languages/kotlin/quickstart/), but in Rust is pretty verbose (https://blog.logrocket.com/rust-and-grpc-a-complete-guide/) 
 
 To serialize the messages options like ProtoBuf, Cap 'n Proto, or even TL were all considered.
